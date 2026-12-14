@@ -13,7 +13,7 @@
     :root {
       --navy: #17324d;
       --gold: #d89b37;
-      --paper: #ffffff;
+      --paper: #fff;
       --page: #edf1f5;
       --ink: #263442;
       --muted: #687887;
@@ -51,10 +51,10 @@
     }
 
     .button {
-      border: 0;
-      border-radius: 8px;
       padding: 9px 16px;
       color: #fff;
+      border: 0;
+      border-radius: 8px;
       font-size: 10pt;
       font-weight: 600;
       cursor: pointer;
@@ -336,30 +336,26 @@
 
     @page {
       size: A5 portrait;
-      margin: 6mm;
+      margin: 0;
     }
 
     @media print {
       html,
       body {
-        width: auto;
+        width: 100%;
         min-width: 0;
         margin: 0;
         padding: 0;
         background: #fff;
       }
 
-      body {
-        font-size: 9pt;
-      }
-
       .sheet {
         display: block;
         width: 100%;
-        min-height: 198mm;
+        min-height: 0;
         height: auto;
         margin: 0;
-        padding: 0;
+        padding: 9mm 10mm;
         overflow: visible;
         box-shadow: none;
       }
