@@ -1,10 +1,10 @@
-.
 <!DOCTYPE html>
 <html lang="my">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17324d">
+  <meta name="format-detection" content="telephone=no">
   <title>အာရုဏ်သစ် | ဘောင်ချာ</title>
 
   <style>
@@ -12,7 +12,6 @@
 
     :root {
       --navy: #17324d;
-      --navy-light: #234866;
       --gold: #d89b37;
       --paper: #ffffff;
       --page: #edf1f5;
@@ -48,7 +47,7 @@
       display: flex;
       justify-content: center;
       gap: 10px;
-      margin: 0 auto 16px;
+      margin: 0 auto 12px;
     }
 
     .button {
@@ -59,12 +58,6 @@
       font-size: 10pt;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .button:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
     }
 
     .button-add {
@@ -73,6 +66,14 @@
 
     .button-print {
       background: var(--navy);
+    }
+
+    .mobile-help {
+      max-width: 520px;
+      margin: 0 auto 12px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 9pt;
     }
 
     .sheet {
@@ -335,21 +336,55 @@
 
     @page {
       size: A5 portrait;
-      margin: 0;
+      margin: 6mm;
     }
 
     @media print {
+      html,
       body {
+        width: auto;
+        min-width: 0;
+        margin: 0;
         padding: 0;
         background: #fff;
       }
 
+      body {
+        font-size: 9pt;
+      }
+
       .sheet {
-        width: 148mm;
-        min-height: 210mm;
-        height: 210mm;
+        display: block;
+        width: 100%;
+        min-height: 198mm;
+        height: auto;
         margin: 0;
+        padding: 0;
+        overflow: visible;
         box-shadow: none;
+      }
+
+      .table-container,
+      table {
+        width: 100%;
+        break-inside: auto;
+      }
+
+      thead {
+        display: table-header-group;
+      }
+
+      tr,
+      .summary-wrapper,
+      .footer {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      input,
+      [contenteditable="true"] {
+        color: #111 !important;
+        -webkit-text-fill-color: #111;
       }
 
       .no-print,
@@ -363,6 +398,20 @@
         padding: 10px;
       }
 
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        padding: 8px 0;
+        background: var(--page);
+      }
+
+      .button {
+        flex: 1;
+        padding: 10px 8px;
+        font-size: 9pt;
+      }
+
       .sheet {
         width: 100%;
         min-height: auto;
@@ -370,6 +419,7 @@
       }
 
       .info-section {
+        gap: 6px;
         font-size: 8pt;
       }
 
@@ -380,6 +430,15 @@
       .shop-logo {
         width: 48px;
         height: 48px;
+      }
+
+      .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      table:not(.summary-table) {
+        min-width: 460px;
       }
 
       .delete-button {
@@ -396,9 +455,13 @@
       + ပစ္စည်းအတန်းသစ် ထည့်မည်
     </button>
     <button class="button button-print" type="button" onclick="window.print()">
-      Print / PDF ထုတ်မည်
+      ဖုန်းတွင် Print / PDF သိမ်းရန်
     </button>
   </nav>
+
+  <p class="mobile-help no-print">
+    PDF သိမ်းရန် ခလုတ်ကိုနှိပ်ပါ။ ဖုန်း၏ Print မီနူးတွင် “Save as PDF” သို့မဟုတ် “Save to Files” ကိုရွေးပါ။
+  </p>
 
   <main class="sheet">
     <div>
