@@ -2,104 +2,82 @@
 <html lang="my">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17324d">
-  <meta name="format-detection" content="telephone=no">
-  <title>အာရုဏ်သစ် | ဘောင်ချာ</title>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>အာရုဏ်သစ် - ဆိုင်ကယ်အပိုပစ္စည်းဆိုင် ဘောင်ချာ</title>
   <style>
-    @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap");
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap');
 
     :root {
-      --navy: #17324d;
-      --gold: #d89b37;
-      --paper: #fff;
-      --page: #edf1f5;
-      --ink: #263442;
-      --muted: #687887;
-      --line: #d8e0e7;
-      --pale-gold: #fff8e9;
-      --green: #16845b;
-      --red: #c44747;
+      --primary-navy: #1B365D;
+      --accent-amber: #D97706;
+      --soft-bg: #FFFBEB;
+      --border-color: #CBD5E1;
+      --text-dark: #1E293B;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      padding: 18px;
-      color: var(--ink);
-      background: var(--page);
       font-family: "Pyidaungsu", "Noto Sans Myanmar", sans-serif;
+      background-color: #E2E8F0;
+      color: var(--text-dark);
       line-height: 1.55;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
-    }
-
-    button,
-    input {
-      font: inherit;
     }
 
     .toolbar {
       display: flex;
       justify-content: center;
       gap: 10px;
-      margin: 0 auto 12px;
+      margin-top: 12px;
     }
 
-    .button {
-      padding: 9px 16px;
-      color: #fff;
-      border: 0;
-      border-radius: 8px;
-      font-size: 10pt;
+    .btn {
+      border: none;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 9.5pt;
       font-weight: 600;
+      border-radius: 5px;
       cursor: pointer;
+      color: #FFFFFF;
+      transition: opacity 0.2s;
     }
 
-    .button-add {
-      background: var(--green);
-    }
+    .btn:hover { opacity: 0.9; }
+    .btn-add { background-color: #059669; }
+    .btn-print { background-color: var(--primary-navy); }
 
-    .button-print {
-      background: var(--navy);
-    }
-
-    .mobile-help {
-      max-width: 520px;
-      margin: 0 auto 12px;
-      color: var(--muted);
-      text-align: center;
-      font-size: 9pt;
-    }
-
-    .sheet {
+    .a5-sheet {
+      width: 148mm;
+      min-height: 210mm;
+      margin: 12mm auto;
+      padding: 9mm 10mm;
+      background-color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      width: 148mm;
-      min-height: 210mm;
-      margin: 0 auto;
-      padding: 9mm 10mm;
-      background: var(--paper);
-      box-shadow: 0 8px 28px rgb(23 50 77 / 12%);
     }
 
+    /* ၁။ Header Section with Prominent Logo */
     .header {
-      padding-bottom: 10px;
-      margin-bottom: 12px;
       text-align: center;
-      border-bottom: 2px solid var(--navy);
+      border-bottom: 2px solid var(--primary-navy);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .blessing-top {
-      margin-bottom: 4px;
-      color: var(--gold);
       font-size: 8.5pt;
+      color: var(--accent-amber);
       font-weight: 600;
+      margin-bottom: 4px;
     }
 
     .brand-row {
@@ -107,75 +85,65 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      margin: 3px 0;
+      margin: 2px 0;
     }
 
     .shop-logo {
-      width: 58px;
-      height: 58px;
-      flex: 0 0 auto;
+      width: 64px;
+      height: 64px;
       object-fit: contain;
+      flex-shrink: 0;
     }
 
     .shop-title {
-      margin: 0;
-      color: var(--navy);
       font-size: 23pt;
       font-weight: 700;
+      color: var(--primary-navy);
       line-height: 1.25;
     }
 
     .shop-subtitle {
-      margin-top: 3px;
       font-size: 10pt;
       font-weight: 600;
+      margin-top: 3px;
     }
 
     .shop-contact {
-      margin-top: 3px;
-      color: var(--muted);
       font-size: 8.5pt;
+      color: #475569;
+      margin-top: 3px;
     }
 
-    .editable-text {
-      padding: 0 2px;
-      border-bottom: 1px dashed transparent;
-      outline: none;
-    }
-
-    .editable-text:focus {
-      background: #fff3d5;
-      border-bottom-color: var(--gold);
-    }
-
+    /* ၂။ Voucher & Customer Info */
     .info-section {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
-      padding: 8px 10px;
-      margin-bottom: 12px;
-      background: var(--pale-gold);
-      border: 1px solid #f1dfb5;
-      border-radius: 7px;
-      font-size: 9pt;
+      font-size: 9.5pt;
+      margin-bottom: 10px;
+      background-color: var(--soft-bg);
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid #FDE68A;
     }
 
-    .info-col p {
-      margin: 2px 0;
+    .info-col p { margin-bottom: 3px; }
+    .info-col p:last-child { margin-bottom: 0; }
+    .info-label { font-weight: 700; color: var(--primary-navy); }
+    .info-right { text-align: right; }
+
+    .editable-text {
+      outline: none;
+      border-bottom: 1px dashed transparent;
+      padding: 0 2px;
     }
 
-    .info-right {
-      text-align: right;
+    .editable-text:focus {
+      border-bottom: 1px dashed var(--accent-amber);
+      background-color: #FEF3C7;
     }
 
-    .info-label {
-      color: var(--navy);
-      font-weight: 700;
-    }
-
-    .table-container {
-      flex-grow: 1;
-    }
+    /* ၃။ Itemized Table */
+    .table-container { flex-grow: 1; }
 
     table {
       width: 100%;
@@ -184,154 +152,132 @@
     }
 
     thead th {
-      padding: 7px 5px;
-      color: #fff;
-      background: var(--navy);
-      border: 1px solid var(--navy);
-      font-size: 9pt;
+      background-color: var(--primary-navy);
+      color: #FFFFFF;
+      font-size: 9.5pt;
       font-weight: 700;
-    }
-
-    tbody tr:nth-child(even) {
-      background: #f7f9fb;
+      padding: 6px 5px;
+      border: 1px solid var(--primary-navy);
     }
 
     tbody td {
-      position: relative;
-      padding: 5px;
-      border: 1px solid var(--line);
-      vertical-align: middle;
       font-size: 9pt;
+      padding: 4px 5px;
+      border: 1px solid var(--border-color);
+      vertical-align: middle;
+      position: relative;
     }
 
-    .col-no {
-      width: 8%;
-      text-align: center;
-    }
+    tbody tr:nth-child(even) { background-color: #F8FAFC; }
 
-    .col-desc {
-      width: 44%;
-      text-align: left;
-    }
-
-    .col-qty {
-      width: 12%;
-      text-align: center;
-    }
-
-    .col-price {
-      width: 17%;
-      text-align: right;
-    }
-
-    .col-amount {
-      width: 19%;
-      text-align: right;
-      font-weight: 600;
-    }
+    /* ကော်လံအကျယ် အချိုးအစားများ (8% + 44% + 12% + 17% + 19% = 100%) */
+    .col-no     { width: 8%;  text-align: center; }
+    .col-desc   { width: 44%; text-align: left; }
+    .col-qty    { width: 12%; text-align: center; }
+    .col-price  { width: 17%; text-align: right; }
+    .col-amount { width: 19%; text-align: right; font-weight: 600; }
 
     .tbl-input {
       width: 100%;
-      padding: 2px;
-      color: var(--ink);
+      border: none;
       background: transparent;
-      border: 0;
-      outline: 0;
+      font-family: inherit;
       font-size: 9pt;
+      color: var(--text-dark);
+      outline: none;
     }
 
-    .tbl-input:focus {
-      background: #fff3d5;
-      box-shadow: 0 1px 0 var(--gold);
-    }
+    .tbl-input:focus { background-color: #FEF3C7; }
+    .input-center { text-align: center; }
+    .input-right  { text-align: right; }
 
-    .input-center {
-      text-align: center;
-    }
-
-    .input-right {
-      text-align: right;
-    }
-
-    input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button {
-      margin: 0;
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
       -webkit-appearance: none;
+      margin: 0;
     }
+    input[type=number] { -moz-appearance: textfield; }
 
-    input[type="number"] {
-      -moz-appearance: textfield;
-    }
-
-    .delete-button {
+    .del-btn {
       position: absolute;
+      right: -20px;
       top: 50%;
-      right: -19px;
-      display: none;
-      width: 17px;
-      height: 17px;
-      padding: 0;
-      color: #fff;
-      background: var(--red);
-      border: 0;
+      transform: translateY(-50%);
+      background-color: #EF4444;
+      color: #FFFFFF;
+      border: none;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       font-size: 10px;
-      line-height: 17px;
+      line-height: 16px;
       cursor: pointer;
-      transform: translateY(-50%);
+      display: none;
     }
 
-    tbody tr:hover .delete-button,
-    .delete-button:focus {
-      display: block;
-    }
+    tbody tr:hover .del-btn { display: block; }
 
+    /* Summary Box */
     .summary-wrapper {
       display: flex;
       justify-content: flex-end;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .summary-table {
-      width: 58%;
+      width: 55%;
+      border-collapse: collapse;
     }
 
     .summary-table td {
-      padding: 7px 9px;
-      border: 1px solid var(--line);
+      padding: 5px 7px;
+      border: 1px solid var(--border-color);
     }
 
     .grand-total-row td {
-      color: var(--navy);
-      background: var(--pale-gold);
-      border-top: 2px solid var(--navy);
-      border-bottom: 2px solid var(--navy);
       font-size: 11pt;
       font-weight: 700;
+      background-color: var(--soft-bg);
+      color: var(--primary-navy);
+      border-top: 2px solid var(--primary-navy);
+      border-bottom: 2px solid var(--primary-navy);
     }
 
-    .summary-value {
-      text-align: right;
-      white-space: nowrap;
+    .summary-label { text-align: left; }
+    .summary-value { text-align: right; }
+
+    /* ၄။ Footer Section */
+    .footer { margin-top: 14px; }
+
+    .signatures {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 18px;
+      margin-bottom: 10px;
+      padding: 0 10px;
+      font-size: 9pt;
     }
 
-    .footer {
-      margin-top: 16px;
+    .sig-box {
+      width: 38%;
+      text-align: center;
+      border-top: 1px dashed #64748B;
+      padding-top: 4px;
     }
 
     .note-box {
-      padding-top: 7px;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-      text-align: center;
       font-size: 8pt;
+      color: #475569;
+      border-top: 1px solid var(--border-color);
+      padding-top: 6px;
+      text-align: center;
     }
 
     .blessing-bottom {
-      margin-top: 3px;
-      color: var(--navy);
       font-size: 8.5pt;
       font-weight: 700;
+      color: var(--primary-navy);
+      margin-top: 3px;
     }
 
     @page {
@@ -340,169 +286,52 @@
     }
 
     @media print {
-      html,
-      body {
-        width: 100%;
-        min-width: 0;
+      body { background-color: #FFFFFF; }
+      .a5-sheet {
         margin: 0;
-        padding: 0;
-        background: #fff;
-      }
-
-      .sheet {
-        display: block;
-        width: 100%;
-        min-height: 0;
-        height: auto;
-        margin: 0;
-        padding: 9mm 10mm;
-        overflow: visible;
         box-shadow: none;
+        width: 148mm;
+        height: 210mm;
       }
-
-      .table-container,
-      table {
-        width: 100%;
-        break-inside: auto;
-      }
-
-      thead {
-        display: table-header-group;
-      }
-
-      tr,
-      .summary-wrapper,
-      .footer {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      input,
-      [contenteditable="true"] {
-        color: #111 !important;
-        -webkit-text-fill-color: #111;
-      }
-
-      .no-print,
-      .delete-button {
-        display: none !important;
-      }
-    }
-
-    @media screen and (max-width: 600px) {
-      body {
-        padding: 10px;
-      }
-
-      .toolbar {
-        position: sticky;
-        top: 0;
-        z-index: 5;
-        padding: 8px 0;
-        background: var(--page);
-      }
-
-      .button {
-        flex: 1;
-        padding: 10px 8px;
-        font-size: 9pt;
-      }
-
-      .sheet {
-        width: 100%;
-        min-height: auto;
-        padding: 22px 16px;
-      }
-
-      .info-section {
-        gap: 6px;
-        font-size: 8pt;
-      }
-
-      .shop-title {
-        font-size: 20pt;
-      }
-
-      .shop-logo {
-        width: 48px;
-        height: 48px;
-      }
-
-      .table-container {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      table:not(.summary-table) {
-        min-width: 460px;
-      }
-
-      .delete-button {
-        right: 0;
-        z-index: 1;
-      }
+      .no-print, .del-btn { display: none !important; }
     }
   </style>
 </head>
-
 <body>
-  <nav class="toolbar no-print" aria-label="ဘောင်ချာ လုပ်ဆောင်ချက်များ">
-    <button class="button button-add" type="button" onclick="addRow()">
-      + ပစ္စည်းအတန်းသစ် ထည့်မည်
-    </button>
-    <button class="button button-print" type="button" onclick="window.print()">
-      ဖုန်းတွင် Print / PDF သိမ်းရန်
-    </button>
-  </nav>
 
-  <p class="mobile-help no-print">
-    PDF သိမ်းရန် ခလုတ်ကိုနှိပ်ပါ။ ဖုန်း၏ Print မီနူးတွင် “Save as PDF” သို့မဟုတ် “Save to Files” ကိုရွေးပါ။
-  </p>
+  <div class="toolbar no-print">
+    <button class="btn btn-add" onclick="addRow()">+ ပစ္စည်းအတန်းသစ် ထည့်မည်</button>
+    <button class="btn btn-print" onclick="window.print()">Print / PDF ထုတ်မည်</button>
+  </div>
 
-  <main class="sheet">
+  <div class="a5-sheet">
     <div>
+      <!-- ၁။ Header Section -->
       <header class="header">
         <div class="blessing-top">မင်္ဂလာအပေါင်းနှင့် ပြည့်စုံပါစေ</div>
-
         <div class="brand-row">
           <img src="logooo.jpg" alt="အာရုဏ်သစ် Logo" class="shop-logo">
           <h1 class="shop-title">အာရုဏ်သစ်</h1>
         </div>
-
         <div class="shop-subtitle">ဆိုင်ကယ်အပိုပစ္စည်းအရောင်းဆိုင်</div>
-        <div class="shop-contact" contenteditable="true">
-          62B 18*19 ကြား၊ အောင်မြေသာစံမြို့နယ်၊ မန္တလေးမြို့
-        </div>
-        <div class="shop-contact" contenteditable="true">
-          09401649905 / 09401649949 / 09967825363
-        </div>
+        <div class="shop-contact" contenteditable="true">62B 18*19 ကြား၊အောင်မြေသာစံမြို့နယ် ၊ မန္တလေးမြို့</div>
+        <div class="shop-contact" contenteditable="true">09401649905/09401649949/09967825363</div>
       </header>
 
-      <section class="info-section" aria-label="ဝယ်သူနှင့် ဘောင်ချာအချက်အလက်">
+      <!-- ၂။ Voucher & Customer Info -->
+      <section class="info-section">
         <div class="info-col">
-          <p>
-            <span class="info-label">ဝယ်သူအမည် -</span>
-            <span class="editable-text" contenteditable="true"></span>
-          </p>
-          <p>
-            <span class="info-label">ဖုန်းနံပါတ် -</span>
-            <span class="editable-text" contenteditable="true"></span>
-          </p>
+          <p><span class="info-label">ဝယ်သူအမည် -</span> <span class="editable-text" contenteditable="true"></span></p>
+          <p><span class="info-label">ဖုန်းနံပါတ် -</span> <span class="editable-text" contenteditable="true"></span></p>
         </div>
-
         <div class="info-col info-right">
-          <p>
-            <span class="info-label">ဘောင်ချာအမှတ် -</span>
-            <span class="editable-text" contenteditable="true">ANT-0001</span>
-          </p>
-          <p>
-            <span class="info-label">ရက်စွဲ -</span>
-            <span class="editable-text" contenteditable="true"></span>
-          </p>
+          <p><span class="info-label">ဘောင်ချာအမှတ် -</span> <span class="editable-text" contenteditable="true">ANT-0001</span></p>
+          <p><span class="info-label">ရက်စွဲ -</span> <span class="editable-text" contenteditable="true">09-12-2026</span></p>
         </div>
       </section>
 
-      <section class="table-container" aria-label="ပစ္စည်းစာရင်း">
+      <!-- ၃။ Itemized Table -->
+      <section class="table-container">
         <table>
           <thead>
             <tr>
@@ -513,170 +342,100 @@
               <th class="col-amount">သင့်ငွေ (ကျပ်)</th>
             </tr>
           </thead>
-
           <tbody id="invoice-body">
             <tr>
               <td class="col-no row-num">1</td>
-              <td class="col-desc">
-                <input
-                  type="text"
-                  class="tbl-input"
-                  placeholder="ပစ္စည်းအမည် ရိုက်ထည့်ပါ"
-                  aria-label="ပစ္စည်းအမည်"
-                >
-              </td>
-              <td class="col-qty">
-                <input
-                  type="number"
-                  class="tbl-input input-center qty-input"
-                  value="1"
-                  min="0"
-                  step="1"
-                  aria-label="အရေအတွက်"
-                  oninput="calculateTotal()"
-                >
-              </td>
-              <td class="col-price">
-                <input
-                  type="number"
-                  class="tbl-input input-right price-input"
-                  value="0"
-                  min="0"
-                  step="1"
-                  aria-label="တစ်ခုနှုန်း"
-                  oninput="calculateTotal()"
-                >
-              </td>
+              <td class="col-desc"><input type="text" class="tbl-input" placeholder="ပစ္စည်းအမည် ရိုက်ထည့်ပါ"></td>
+              <td class="col-qty"><input type="number" class="tbl-input input-center qty-input" value="1" min="0" oninput="calculateTotal()"></td>
+              <td class="col-price"><input type="number" class="tbl-input input-right price-input" value="0" min="0" oninput="calculateTotal()"></td>
               <td class="col-amount">
                 <span class="row-amount">0</span>
-                <button
-                  class="delete-button no-print"
-                  type="button"
-                  title="အတန်းဖျက်မည်"
-                  aria-label="ဤပစ္စည်းအတန်းကို ဖျက်မည်"
-                  onclick="deleteRow(this)"
-                >×</button>
+                <button class="del-btn no-print" title="အတန်းဖျက်မည်" onclick="deleteRow(this)">X</button>
               </td>
             </tr>
           </tbody>
         </table>
 
+        <!-- ကျသင့်ငွေ စုစုပေါင်း -->
         <div class="summary-wrapper">
           <table class="summary-table">
-            <tbody>
-              <tr class="grand-total-row">
-                <td>ကျသင့်ငွေ စုစုပေါင်း</td>
-                <td class="summary-value" id="grandtotal-val">0 ကျပ်</td>
-              </tr>
-            </tbody>
+            <tr class="grand-total-row">
+              <td class="summary-label">ကျသင့်ငွေ (Total)</td>
+              <td class="summary-value" id="grandtotal-val">0 ကျပ်</td>
+            </tr>
           </table>
         </div>
       </section>
     </div>
 
+    <!-- ၄။ Footer Section -->
     <footer class="footer">
       <div class="note-box">
-        <div class="blessing-bottom">
-          ယုံကြည်စွာ အားပေးသည့်အတွက် အထူးကျေးဇူးတင်ရှိပါသည်။
-        </div>
+        <div class="blessing-bottom">ယုံကြည်စွာ အားပေးသည့်အတွက် အထူးကျေးဇူးတင်ရှိပါသည်။</div>
       </div>
     </footer>
-  </main>
+  </div>
 
   <script>
-    const invoiceBody = document.getElementById("invoice-body");
-
-    function formatNumber(value) {
-      return Math.round(value).toLocaleString("en-US");
+    function formatEnglishNumber(num) {
+      return Math.round(num).toLocaleString('en-US');
     }
 
     function updateRowNumbers() {
-      invoiceBody.querySelectorAll("tr").forEach((row, index) => {
-        row.querySelector(".row-num").textContent = String(index + 1);
+      const rows = document.querySelectorAll('#invoice-body tr');
+      rows.forEach((row, index) => {
+        row.querySelector('.row-num').textContent = String(index + 1);
       });
     }
 
     function addRow() {
-      const row = document.createElement("tr");
-
-      row.innerHTML = `
+      const tbody = document.getElementById('invoice-body');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
         <td class="col-no row-num"></td>
-        <td class="col-desc">
-          <input
-            type="text"
-            class="tbl-input"
-            placeholder="ပစ္စည်းအမည် ရိုက်ထည့်ပါ"
-            aria-label="ပစ္စည်းအမည်"
-          >
-        </td>
-        <td class="col-qty">
-          <input
-            type="number"
-            class="tbl-input input-center qty-input"
-            value="1"
-            min="0"
-            step="1"
-            aria-label="အရေအတွက်"
-            oninput="calculateTotal()"
-          >
-        </td>
-        <td class="col-price">
-          <input
-            type="number"
-            class="tbl-input input-right price-input"
-            value="0"
-            min="0"
-            step="1"
-            aria-label="တစ်ခုနှုန်း"
-            oninput="calculateTotal()"
-          >
-        </td>
+        <td class="col-desc"><input type="text" class="tbl-input" placeholder="ပစ္စည်းအမည် ရိုက်ထည့်ပါ"></td>
+        <td class="col-qty"><input type="number" class="tbl-input input-center qty-input" value="1" min="0" oninput="calculateTotal()"></td>
+        <td class="col-price"><input type="number" class="tbl-input input-right price-input" value="0" min="0" oninput="calculateTotal()"></td>
         <td class="col-amount">
           <span class="row-amount">0</span>
-          <button
-            class="delete-button no-print"
-            type="button"
-            title="အတန်းဖျက်မည်"
-            aria-label="ဤပစ္စည်းအတန်းကို ဖျက်မည်"
-            onclick="deleteRow(this)"
-          >×</button>
+          <button class="del-btn no-print" title="အတန်းဖျက်မည်" onclick="deleteRow(this)">X</button>
         </td>
       `;
-
-      invoiceBody.appendChild(row);
+      tbody.appendChild(tr);
       updateRowNumbers();
       calculateTotal();
-      row.querySelector('input[type="text"]').focus();
+      tr.querySelector('.tbl-input').focus();
     }
 
-    function deleteRow(button) {
-      if (invoiceBody.rows.length <= 1) {
+    function deleteRow(btn) {
+      const tbody = document.getElementById('invoice-body');
+      if (tbody.rows.length > 1) {
+        btn.closest('tr').remove();
+        updateRowNumbers();
+        calculateTotal();
+      } else {
         alert("အနည်းဆုံး ပစ္စည်းစာရင်း (၁) ကြောင်း ရှိရပါမည်။");
-        return;
       }
-
-      button.closest("tr").remove();
-      updateRowNumbers();
-      calculateTotal();
     }
 
     function calculateTotal() {
+      const rows = document.querySelectorAll('#invoice-body tr');
       let total = 0;
 
-      invoiceBody.querySelectorAll("tr").forEach((row) => {
-        const quantity = Number(row.querySelector(".qty-input").value) || 0;
-        const price = Number(row.querySelector(".price-input").value) || 0;
-        const amount = quantity * price;
-
+      rows.forEach(row => {
+        const qty = parseFloat(row.querySelector('.qty-input').value) || 0;
+        const price = parseFloat(row.querySelector('.price-input').value) || 0;
+        const amount = qty * price;
         total += amount;
-        row.querySelector(".row-amount").textContent = formatNumber(amount);
+
+        row.querySelector('.row-amount').textContent = formatEnglishNumber(amount);
       });
 
-      document.getElementById("grandtotal-val").textContent =
-        `${formatNumber(total)} ကျပ်`;
+      document.getElementById('grandtotal-val').textContent = formatEnglishNumber(total) + ' ကျပ်';
     }
 
-    calculateTotal();
+    window.onload = calculateTotal;
   </script>
+
 </body>
 </html>
