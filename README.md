@@ -2,419 +2,512 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>အာရုဏ်သစ် - ဆိုင်ဘောင်ချာ</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Myanmar Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>အာရုဏ်သစ် - Voucher</title>
 
-    <style>
-        :root {
-            --navy: #193650;
-            --gold: #D6A94F;
-            --cream: #FFF8E8;
-            --ink: #222222;
-            --line: #D9DEE2;
-            --white: #FFFFFF;
-            --background: #F3F4F5;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        * {
-            box-sizing: border-box;
-        }
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            padding: 30px 18px;
-            background: var(--background);
-            color: var(--ink);
-            font-family: "Noto Sans Myanmar", sans-serif;
-        }
+<style>
+:root {
+    --navy: #193650;
+    --gold: #D6A94F;
+    --cream: #FFF8E8;
+    --ink: #222222;
+    --line: #D9DEE2;
+}
 
-        /* Main Container */
-        .container {
-            max-width: 850px;
-            margin: auto;
-            padding: 30px;
-            background: var(--white);
-            border: 1px solid #E5E5E5;
-            border-radius: 8px;
-            box-shadow: 0 5px 18px rgba(0, 0, 0, .07);
-        }
+* {
+    box-sizing: border-box;
+}
 
-        /* Page Title */
-        h2 {
-            margin: 0 0 25px;
-            color: var(--navy);
-            text-align: center;
-            font-size: 24px;
-            font-weight: 700;
-        }
+body {
+    margin: 0;
+    padding: 20px 12px;
+    background: #F3F4F5;
+    color: var(--ink);
+    font-family: "Noto Sans Myanmar", sans-serif;
+}
 
-        /* Input Form */
-        .form-row {
-            display: flex;
-            gap: 16px;
-        }
+/* MAIN CONTAINER */
+.container {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 28px;
+    background: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 9px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.07);
+}
 
-        .form-group {
-            flex: 1;
-            min-width: 0;
-            margin-bottom: 16px;
-        }
+/* TITLE */
+h2 {
+    margin: 0 0 25px;
+    color: var(--navy);
+    text-align: center;
+    font-size: 24px;
+}
 
-        .item-name {
-            flex: 2;
-        }
+/* FORM */
+.form-row {
+    display: flex;
+    gap: 16px;
+}
 
-        label {
-            display: block;
-            margin-bottom: 7px;
-            color: var(--navy);
-            font-size: 14px;
-            font-weight: 700;
-        }
+.form-group {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 16px;
+}
 
-        input {
-            width: 100%;
-            height: 44px;
-            padding: 9px 12px;
-            border: 1px solid #D5DCE2;
-            border-radius: 5px;
-            background: #FFFFFF;
-            color: var(--ink);
-            font-family: inherit;
-            font-size: 14px;
-            outline: none;
-            transition: .2s;
-        }
+.item-name {
+    flex: 2;
+}
 
-        input::placeholder {
-            color: #A0AAB5;
-        }
+label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+}
 
-        input:focus {
-            border-color: var(--gold);
-            box-shadow: 0 0 0 3px rgba(214, 169, 79, .15);
-        }
+input {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 9px 12px;
+    border: 1px solid #D5DCE2;
+    border-radius: 5px;
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
 
-        /* Divider */
-        hr {
-            height: 1px;
-            margin: 10px 0 22px;
-            border: 0;
-            background: var(--line);
-        }
+input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(214,169,79,.15);
+}
 
-        /* Buttons */
-        button {
-            width: 100%;
-            padding: 13px 16px;
-            border: none;
-            border-radius: 5px;
-            color: #FFFFFF;
-            font-family: inherit;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: .2s;
-        }
+hr {
+    height: 1px;
+    margin: 10px 0 22px;
+    border: 0;
+    background: var(--line);
+}
 
-        button:hover:not(:disabled) {
-            filter: brightness(1.1);
-            transform: translateY(-1px);
-        }
+/* BUTTONS */
+button {
+    width: 100%;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 5px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
 
-        button:disabled {
-            opacity: .65;
-            cursor: not-allowed;
-        }
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
 
-        .btn-add {
-            margin: 1px 0 22px;
-            background: var(--navy);
-        }
+.btn-add {
+    margin: 0 0 22px;
+    background: var(--navy);
+}
 
-        .btn-pdf {
-            margin-top: 20px;
-            background: #A77B2D;
-        }
+.btn-pdf {
+    margin-top: 20px;
+    background: #A77B2D;
+}
 
-        /* Voucher Paper */
-        #printableVoucher {
-            overflow: hidden;
-            width: 100%;
-            margin-top: 8px;
-            padding: 28px;
-            background: #FFFFFF;
-            border: none;
-            border-radius: 0;
-            box-shadow: none;
-        }
+/* VOUCHER */
+#printableVoucher {
+    width: 100%;
+    margin-top: 8px;
+    padding: 24px;
+    overflow: hidden;
+    background: #FFFFFF;
+}
 
-        .voucher-content {
-            width: 100%;
-        }
+/* HEADER */
+.voucher-header {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 4px solid var(--navy);
+    text-align: center;
+}
 
-        /* Voucher Header */
-        .voucher-header {
-            margin-bottom: 18px;
-            padding-bottom: 17px;
-            border-bottom: 4px solid var(--navy);
-            text-align: center;
-        }
+.blessing-top {
+    margin-bottom: 8px;
+    color: var(--gold);
+    font-size: 17px;
+    font-weight: 700;
+}
 
-        .blessing-top {
-            margin-bottom: 8px;
-            color: var(--gold);
-            font-size: 17px;
-            font-weight: 700;
-        }
+.brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
 
-        /* Logo and Shop Name */
-        .brand-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-        }
+.shop-logo {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+}
 
-        .shop-logo {
-            width: 76px;
-            height: 76px;
-            object-fit: contain;
-        }
+.voucher-header h3 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 34px;
+    font-weight: 700;
+}
 
-        .voucher-header h3 {
-            margin: 0;
-            color: var(--navy);
-            font-size: 34px;
-            font-weight: 700;
-        }
+.shop-subtitle {
+    margin-top: 7px;
+    color: #263746;
+    font-size: 16px;
+    font-weight: 700;
+}
 
-        /* Shop Information */
-        .shop-subtitle {
-            margin-top: 8px;
-            color: #263746;
-            font-size: 17px;
-            font-weight: 700;
-        }
+.shop-address {
+    margin-top: 5px;
+    color: #222222;
+    font-size: 13px;
+}
 
-        .shop-address {
-            margin-top: 5px;
-            color: #222222;
-            font-size: 14px;
-        }
+.voucher-header p {
+    margin: 5px 0 0;
+    font-size: 13px;
+}
 
-        .voucher-header p {
-            margin: 5px 0 0;
-            color: #222222;
-            font-size: 14px;
-        }
+/* CUSTOMER INFORMATION */
+.voucher-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding: 11px 13px;
+    border: 1px solid #EAD9AD;
+    border-radius: 7px;
+    background: var(--cream);
+    font-size: 13px;
+    font-weight: 600;
+}
 
-        /* Customer Information */
-        .voucher-info {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 16px;
-            padding: 12px 15px;
-            border: 1px solid #EAD9AD;
-            border-radius: 8px;
-            background: var(--cream);
-            color: var(--ink);
-            font-size: 14px;
-            font-weight: 600;
-        }
+.voucher-number {
+    color: var(--navy);
+    font-weight: 700;
+}
 
-        .voucher-number {
-            color: var(--navy);
-            font-weight: 700;
-        }
+/* TABLE */
+.table-wrap {
+    width: 100%;
+}
 
-        /* Product Table */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            table-layout: fixed;
-        }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
 
-        th,
-        td {
-            padding: 10px 8px;
-            border: 1px solid var(--line);
-        }
+th, td {
+    padding: 9px 6px;
+    border: 1px solid var(--line);
+    overflow-wrap: anywhere;
+}
 
-        th {
-            background: var(--navy);
-            color: #FFFFFF;
-            text-align: center;
-            font-size: 13px;
-            font-weight: 700;
-        }
+th {
+    background: var(--navy);
+    color: #FFFFFF;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+}
 
-        td {
-            background: #FFFFFF;
-            color: #222222;
-            font-size: 13px;
-            word-wrap: break-word;
-        }
+td {
+    background: #FFFFFF;
+    font-size: 12px;
+}
 
-        tbody tr:nth-child(even) td {
-            background: #FAFAFA;
-        }
+tbody tr:nth-child(even) td {
+    background: #FAFAFA;
+}
 
-        .center {
-            text-align: center;
-        }
+.center {
+    text-align: center;
+}
 
-        .right {
-            text-align: right;
-        }
+.right {
+    text-align: right;
+}
 
-        .empty {
-            padding: 22px;
-            color: #888888;
-            text-align: center;
-        }
+.empty {
+    padding: 20px;
+    color: #888888;
+    text-align: center;
+}
 
-        /* Grand Total */
-        .total-section {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-top: 16px;
-            margin-left: auto;
-            max-width: 430px;
-            padding: 13px 16px;
-            border: 2px solid var(--navy);
-            background: var(--cream);
-            color: var(--navy);
-            text-align: right;
-            font-size: 17px;
-            font-weight: 700;
-        }
+/* TOTAL */
+.total-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    width: 60%;
+    min-width: 260px;
+    margin: 15px 0 0 auto;
+    padding: 11px 14px;
+    border: 2px solid var(--navy);
+    background: var(--cream);
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 700;
+}
 
-        /* Voucher Footer */
-        .voucher-footer {
-            margin-top: 24px;
-            padding-top: 12px;
-            border-top: 1px solid #CCCCCC;
-            color: var(--navy);
-            text-align: center;
-            font-size: 14px;
-            font-weight: 700;
-        }
+/* FOOTER */
+.voucher-footer {
+    margin-top: 22px;
+    padding-top: 11px;
+    border-top: 1px solid #CCCCCC;
+    color: var(--navy);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+}
 
-        /* Print Settings */
-        @page {
-            size: A4 portrait;
-            margin: 10mm;
-        }
+/* MOBILE RESPONSIVE */
+@media screen and (max-width: 600px) {
 
-        @media print {
-            body {
-                padding: 0;
-                background: #FFFFFF;
-            }
+    body {
+        padding: 8px 5px;
+    }
 
-            .container {
-                max-width: none;
-                margin: 0;
-                padding: 0;
-                border: none;
-                border-radius: 0;
-                box-shadow: none;
-            }
+    .container {
+        padding: 15px 10px;
+        border-radius: 7px;
+    }
 
-            h2,
-            .form-row,
-            .form-group,
-            hr,
-            .btn-add,
-            .btn-pdf {
-                display: none !important;
-            }
+    h2 {
+        margin-bottom: 20px;
+        font-size: 19px;
+    }
 
-            #printableVoucher {
-                margin: 0;
-                padding: 10px;
-                border: none;
-                box-shadow: none;
-            }
-        }
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
 
-        /* Mobile Responsive */
-        @media (max-width: 600px) {
-            body {
-                padding: 12px 8px;
-            }
+    .form-group {
+        width: 100%;
+        margin-bottom: 13px;
+    }
 
-            .container {
-                padding: 16px 12px;
-            }
+    label {
+        font-size: 13px;
+    }
 
-            h2 {
-                font-size: 21px;
-            }
+    input {
+        height: 43px;
+        font-size: 13px;
+    }
 
-            .form-row {
-                flex-direction: column;
-                gap: 0;
-            }
+    button {
+        font-size: 14px;
+        padding: 12px;
+    }
 
-            #printableVoucher {
-                padding: 15px 8px;
-            }
+    #printableVoucher {
+        padding: 12px 5px;
+    }
 
-            .voucher-header h3 {
-                font-size: 25px;
-            }
+    .voucher-header {
+        padding-bottom: 11px;
+    }
 
-            .shop-logo {
-                width: 55px;
-                height: 55px;
-            }
+    .blessing-top {
+        font-size: 13px;
+    }
 
-            .blessing-top {
-                font-size: 14px;
-            }
+    .brand-row {
+        gap: 7px;
+    }
 
-            .shop-subtitle {
-                font-size: 14px;
-            }
+    .shop-logo {
+        width: 48px;
+        height: 48px;
+    }
 
-            .shop-address,
-            .voucher-header p {
-                font-size: 11px;
-            }
+    .voucher-header h3 {
+        font-size: 23px;
+    }
 
-            .voucher-info {
-                padding: 9px;
-                font-size: 11px;
-            }
+    .shop-subtitle {
+        font-size: 12px;
+    }
 
-            th,
-            td {
-                padding: 7px 4px;
-                font-size: 10px;
-            }
+    .shop-address,
+    .voucher-header p {
+        font-size: 9px;
+    }
 
-            .total-section {
-                font-size: 13px;
-                padding: 10px;
-            }
+    .voucher-info {
+        gap: 5px;
+        padding: 8px 6px;
+        font-size: 9px;
+    }
 
-            .voucher-footer {
-                font-size: 11px;
-            }
-        }
-    </style>
+    th, td {
+        padding: 6px 2px;
+        font-size: 9px;
+    }
+
+    .total-section {
+        width: 75%;
+        min-width: 0;
+        padding: 8px 6px;
+        font-size: 11px;
+    }
+
+    .voucher-footer {
+        margin-top: 17px;
+        font-size: 10px;
+    }
+}
+
+/* VERY SMALL PHONES */
+@media screen and (max-width: 360px) {
+
+    .container {
+        padding: 12px 7px;
+    }
+
+    .voucher-header h3 {
+        font-size: 20px;
+    }
+
+    .shop-logo {
+        width: 42px;
+        height: 42px;
+    }
+
+    th, td {
+        font-size: 8px;
+        padding: 5px 1px;
+    }
+
+    .voucher-info {
+        font-size: 8px;
+    }
+
+    .total-section {
+        font-size: 10px;
+    }
+}
+
+/* A5 PRINT */
+@page {
+    size: A5 portrait;
+    margin: 7mm;
+}
+
+/* PRINT ONLY VOUCHER */
+@media print {
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: #FFFFFF;
+    }
+
+    .container {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    h2,
+    .form-row,
+    .form-group,
+    hr,
+    .btn-add,
+    .btn-pdf {
+        display: none !important;
+    }
+
+    #printableVoucher {
+        display: block !important;
+        margin: 0;
+        padding: 5px;
+        box-shadow: none;
+    }
+}
+
+/* PDF RENDERING SIZE */
+.pdf-render {
+    width: 560px !important;
+    max-width: none !important;
+    padding: 24px !important;
+    background: #FFFFFF !important;
+}
+
+.pdf-render .voucher-header h3 {
+    font-size: 34px !important;
+}
+
+.pdf-render .shop-logo {
+    width: 72px !important;
+    height: 72px !important;
+}
+
+.pdf-render .blessing-top {
+    font-size: 17px !important;
+}
+
+.pdf-render .shop-subtitle {
+    font-size: 16px !important;
+}
+
+.pdf-render .shop-address,
+.pdf-render .voucher-header p {
+    font-size: 13px !important;
+}
+
+.pdf-render .voucher-info {
+    font-size: 13px !important;
+}
+
+.pdf-render th,
+.pdf-render td {
+    padding: 9px 6px !important;
+    font-size: 12px !important;
+}
+
+.pdf-render .total-section {
+    font-size: 15px !important;
+}
+
+.pdf-render .voucher-footer {
+    font-size: 13px !important;
+}
+</style>
 </head>
 
 <body>
@@ -432,8 +525,7 @@
                 type="text"
                 id="shopName"
                 value="အာရုဏ်သစ်"
-                oninput="updateHeader()"
-            >
+                oninput="updateHeader()">
         </div>
 
         <div class="form-group">
@@ -442,21 +534,19 @@
                 type="text"
                 id="shopPhone"
                 value="09401649905 / 09401649949 / 09967825363"
-                oninput="updateHeader()"
-            >
+                oninput="updateHeader()">
         </div>
 
     </div>
 
-    <!-- CUSTOMER NAME -->
+    <!-- CUSTOMER -->
     <div class="form-group">
         <label>ဝယ်ယူသူအမည်</label>
         <input
             type="text"
             id="custName"
             placeholder="ဝယ်ယူသူအမည်"
-            oninput="updateHeader()"
-        >
+            oninput="updateHeader()">
     </div>
 
     <hr>
@@ -469,18 +559,17 @@
             <input
                 type="text"
                 id="itemName"
-                placeholder="ပစ္စည်းအမည်"
-            >
+                placeholder="ပစ္စည်းအမည်">
         </div>
 
         <div class="form-group">
-            <label>ခုရေ</label>
+            <label>ရေ</label>
             <input
                 type="number"
                 id="itemQty"
                 placeholder="1"
                 min="1"
-            >
+                step="1">
         </div>
 
         <div class="form-group">
@@ -490,25 +579,21 @@
                 id="itemPrice"
                 placeholder="1000"
                 min="0"
-            >
+                step="any">
         </div>
 
     </div>
 
-    <button
-        type="button"
-        class="btn-add"
-        onclick="addItem()"
-    >
+    <button type="button" class="btn-add" onclick="addItem()">
         + ပစ္စည်းထည့်မည်
     </button>
 
-    <!-- ===== VOUCHER ===== -->
+    <!-- VOUCHER -->
     <div id="printableVoucher">
 
         <div class="voucher-content">
 
-            <!-- VOUCHER HEADER -->
+            <!-- HEADER -->
             <div class="voucher-header">
 
                 <div class="blessing-top">
@@ -520,8 +605,7 @@
                     <img
                         src="logooo.jpg"
                         alt="အာရုဏ်သစ် Logo"
-                        class="shop-logo"
-                    >
+                        class="shop-logo">
 
                     <h3 id="displayShopName">အာရုဏ်သစ်</h3>
 
@@ -541,7 +625,7 @@
 
             </div>
 
-            <!-- CUSTOMER AND DATE -->
+            <!-- CUSTOMER INFORMATION -->
             <div class="voucher-info">
 
                 <span id="displayCustName">
@@ -549,36 +633,46 @@
                 </span>
 
                 <span>
-                    <span class="voucher-number">ဘောင်ချာအမှတ် -</span>
-                    ANT-0001
                     <br>
                     <span id="displayDate"></span>
                 </span>
 
             </div>
 
-            <!-- ITEM TABLE -->
-            <table>
+            <!-- TABLE -->
+            <div class="table-wrap">
 
-                <thead>
-                    <tr>
-                        <th width="8%">စဉ်</th>
-                        <th>ပစ္စည်းအမျိုးအမည်</th>
-                        <th width="12%">ရေ</th>
-                        <th width="25%">နှုန်း (ကျပ်)</th>
-                        <th width="25%">သင့်ငွေ (ကျပ်)</th>
-                    </tr>
-                </thead>
+                <table>
 
-                <tbody id="voucherBody">
-                    <tr>
-                        <td colspan="5" class="empty">
-                            ပစ္စည်းထည့်ရန်
-                        </td>
-                    </tr>
-                </tbody>
+                    <colgroup>
+                        <col style="width:8%">
+                        <col style="width:40%">
+                        <col style="width:12%">
+                        <col style="width:20%">
+                        <col style="width:20%">
+                    </colgroup>
 
-            </table>
+                    <thead>
+                        <tr>
+                            <th>စဉ်</th>
+                            <th>ပစ္စည်းအမျိုးအမည်</th>
+                            <th>ရေ</th>
+                            <th>နှုန်း (ကျပ်)</th>
+                            <th>သင့်ငွေ (ကျပ်)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="voucherBody">
+                        <tr>
+                            <td colspan="5" class="empty">
+                                ပစ္စည်းထည့်ရန်
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
 
             <!-- TOTAL -->
             <div class="total-section">
@@ -597,35 +691,29 @@
 
     </div>
 
-    <!-- PDF BUTTON -->
+    <!-- PDF DOWNLOAD -->
     <button
         type="button"
         class="btn-pdf"
-        onclick="generatePDF()"
-    >
+        onclick="generatePDF()">
         PDF ဘောင်ချာ ဒေါင်းလုဒ်ဆွဲမည်
     </button>
 
 </div>
-
-<!-- PDF LIBRARIES -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <script>
 "use strict";
 
 let items = [];
 
-/* FORMAT MONEY */
+/* FORMAT NUMBER */
 function formatMoney(value) {
     return Number(value).toLocaleString("en-US", {
         maximumFractionDigits: 2
     });
 }
 
-/* UPDATE SHOP HEADER */
+/* UPDATE HEADER */
 function updateHeader() {
 
     const shopName =
@@ -634,7 +722,7 @@ function updateHeader() {
     const shopPhone =
         document.getElementById("shopPhone").value.trim();
 
-    const custName =
+    const customer =
         document.getElementById("custName").value.trim();
 
     document.getElementById("displayShopName").textContent =
@@ -644,57 +732,54 @@ function updateHeader() {
         shopPhone;
 
     document.getElementById("displayCustName").textContent =
-        custName ? "ဝယ်ယူသူ - " + custName : "ဝယ်ယူသူ -";
-
-    const date = new Date().toLocaleDateString("en-GB");
+        customer ? "ဝယ်ယူသူ - " + customer : "ဝယ်ယူသူ -";
 
     document.getElementById("displayDate").textContent =
-        "ရက်စွဲ - " + date;
+        "ရက်စွဲ - " + new Date().toLocaleDateString("en-GB");
 }
 
 /* ADD ITEM */
 function addItem() {
 
-    const nameInput =
-        document.getElementById("itemName");
-
-    const qtyInput =
-        document.getElementById("itemQty");
-
-    const priceInput =
-        document.getElementById("itemPrice");
+    const nameInput = document.getElementById("itemName");
+    const qtyInput = document.getElementById("itemQty");
+    const priceInput = document.getElementById("itemPrice");
 
     const name = nameInput.value.trim();
-
     const qty = Number(qtyInput.value);
-
     const price = Number(priceInput.value);
 
-    if (name === "") {
+    if (!name) {
         alert("ပစ္စည်းအမည် ဖြည့်ပေးပါ။");
         nameInput.focus();
         return;
     }
 
-    if (!Number.isFinite(qty) || qty <= 0) {
-        alert("အရေအတွက် မှန်ကန်စွာ ဖြည့်ပေးပါ။");
+    if (
+        qtyInput.value === "" ||
+        !Number.isInteger(qty) ||
+        qty <= 0
+    ) {
+        alert("အရေအတွက်ကို 1 နှင့်အထက် ကိန်းပြည့်ဖြည့်ပေးပါ။");
         qtyInput.focus();
         return;
     }
 
-    if (!Number.isFinite(price) || price <= 0) {
+    if (
+        priceInput.value === "" ||
+        !Number.isFinite(price) ||
+        price <= 0
+    ) {
         alert("စျေးနှုန်း မှန်ကန်စွာ ဖြည့်ပေးပါ။");
         priceInput.focus();
         return;
     }
 
-    const subtotal = qty * price;
-
     items.push({
-        name,
-        qty,
-        price,
-        subtotal
+        name: name,
+        qty: qty,
+        price: price,
+        subtotal: qty * price
     });
 
     updateTable();
@@ -709,8 +794,7 @@ function addItem() {
 /* UPDATE TABLE */
 function updateTable() {
 
-    const tbody =
-        document.getElementById("voucherBody");
+    const tbody = document.getElementById("voucherBody");
 
     tbody.innerHTML = "";
 
@@ -725,54 +809,50 @@ function updateTable() {
         `;
 
         document.getElementById("grandTotal").textContent = "0";
-
         return;
     }
 
     let total = 0;
 
-    items.forEach(function(item, index) {
+    items.forEach((item, index) => {
 
         total += item.subtotal;
 
         const row = document.createElement("tr");
 
-        const numberCell = document.createElement("td");
-        numberCell.textContent = index + 1;
-        numberCell.className = "center";
+        const values = [
+            index + 1,
+            item.name,
+            formatMoney(item.qty),
+            formatMoney(item.price),
+            formatMoney(item.subtotal)
+        ];
 
-        const nameCell = document.createElement("td");
-        nameCell.textContent = item.name;
+        values.forEach((value, cellIndex) => {
 
-        const qtyCell = document.createElement("td");
-        qtyCell.textContent = formatMoney(item.qty);
-        qtyCell.className = "center";
+            const cell = document.createElement("td");
 
-        const priceCell = document.createElement("td");
-        priceCell.textContent = formatMoney(item.price);
-        priceCell.className = "right";
+            cell.textContent = value;
 
-        const subtotalCell = document.createElement("td");
-        subtotalCell.textContent = formatMoney(item.subtotal);
-        subtotalCell.className = "right";
+            if (cellIndex === 0 || cellIndex === 2) {
+                cell.className = "center";
+            }
 
-        row.append(
-            numberCell,
-            nameCell,
-            qtyCell,
-            priceCell,
-            subtotalCell
-        );
+            if (cellIndex === 3 || cellIndex === 4) {
+                cell.className = "right";
+            }
+
+            row.appendChild(cell);
+        });
 
         tbody.appendChild(row);
-
     });
 
     document.getElementById("grandTotal").textContent =
         formatMoney(total);
 }
 
-/* GENERATE PDF */
+/* GENERATE A5 PDF */
 async function generatePDF() {
 
     if (items.length === 0) {
@@ -780,29 +860,16 @@ async function generatePDF() {
         return;
     }
 
-    if (typeof html2canvas === "undefined") {
-        alert("html2canvas မတက်ပါ။ Internet connection စစ်ပေးပါ။");
+    if (
+        typeof html2canvas === "undefined" ||
+        !window.jspdf
+    ) {
+        alert("PDF Library မတက်ပါ။ Internet connection စစ်ပေးပါ။");
         return;
     }
 
-    if (!window.jspdf || !window.jspdf.jsPDF) {
-        alert("jsPDF မတက်ပါ။ Internet connection စစ်ပေးပါ။");
-        return;
-    }
-
-    const voucher =
-        document.getElementById("printableVoucher");
-
-    const button =
-        document.querySelector(".btn-pdf");
-
-    const rowsPerPage = 12;
-
-    const rows =
-        Array.from(document.querySelectorAll("#voucherBody tr"));
-
-    const pageCount =
-        Math.ceil(rows.length / rowsPerPage);
+    const button = document.querySelector(".btn-pdf");
+    const voucher = document.getElementById("printableVoucher");
 
     let staging = null;
 
@@ -825,96 +892,100 @@ async function generatePDF() {
             });
         }
 
+        /* A5 PDF */
         const PDF = window.jspdf.jsPDF;
+        const pdf = new PDF("p", "mm", "a5");
 
-        const pdf = new PDF("p", "mm", "a4");
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
 
-        const pageWidth =
-            pdf.internal.pageSize.getWidth();
+        const margin = 7;
 
-        const pageHeight =
-            pdf.internal.pageSize.getHeight();
+        const availableWidth = pageWidth - margin * 2;
+        const availableHeight = pageHeight - margin * 2;
 
-        const margin = 10;
+        /* 8 ITEMS PER PAGE */
+        const rowsPerPage = 8;
 
-        const printableWidth =
-            pageWidth - margin * 2;
+        const rows = Array.from(
+            voucher.querySelectorAll("#voucherBody tr")
+        );
 
-        const printableHeight =
-            pageHeight - margin * 2;
+        const pageCount = Math.ceil(rows.length / rowsPerPage);
 
-        const voucherWidth =
-            Math.ceil(voucher.getBoundingClientRect().width);
-
-        /* TEMPORARY PDF AREA */
+        /* FIXED RENDER WIDTH FOR MOBILE AND DESKTOP */
         staging = document.createElement("div");
 
         staging.style.cssText =
-            `position:fixed;left:0;top:0;width:${voucherWidth}px;z-index:2147483647;background:#fff;`;
+            "position:fixed;left:-10000px;top:0;width:560px;background:#fff;";
 
         document.body.appendChild(staging);
 
-        /* CREATE PDF PAGES */
-        for (
-            let pageIndex = 0;
-            pageIndex < pageCount;
-            pageIndex++
-        ) {
+        for (let pageIndex = 0; pageIndex < pageCount; pageIndex++) {
 
             const pageVoucher = voucher.cloneNode(true);
 
-            pageVoucher.style.width = `${voucherWidth}px`;
-            pageVoucher.style.maxWidth = "none";
+            pageVoucher.classList.add("pdf-render");
+
+            pageVoucher.style.width = "560px";
             pageVoucher.style.margin = "0";
 
             const pageBody =
                 pageVoucher.querySelector("#voucherBody");
 
-            const pageRows = rows.slice(
-                pageIndex * rowsPerPage,
-                (pageIndex + 1) * rowsPerPage
-            );
+            const start = pageIndex * rowsPerPage;
+            const pageRows = rows.slice(start, start + rowsPerPage);
 
             pageBody.replaceChildren(
                 ...pageRows.map(row => row.cloneNode(true))
             );
 
-            /* TOTAL ONLY ON LAST PAGE */
-            if (pageIndex < pageCount - 1) {
+            /* TOTAL ON LAST PAGE ONLY */
+            if (pageIndex !== pageCount - 1) {
                 pageVoucher.querySelector(".total-section").style.display =
                     "none";
             }
 
             staging.replaceChildren(pageVoucher);
 
-            /* CONVERT VOUCHER TO IMAGE */
+            /* WAIT FOR CLONED LOGO */
+            const clonedLogo = pageVoucher.querySelector(".shop-logo");
+
+            if (clonedLogo && !clonedLogo.complete) {
+                await new Promise(resolve => {
+                    clonedLogo.onload = resolve;
+                    clonedLogo.onerror = resolve;
+                });
+            }
+
             const canvas = await html2canvas(pageVoucher, {
                 scale: 2,
                 useCORS: true,
                 backgroundColor: "#ffffff",
-                logging: false
+                logging: false,
+                windowWidth: 700
             });
 
             const image = canvas.toDataURL("image/png");
 
-            let imageWidth = printableWidth;
+            let imageWidth = availableWidth;
 
             let imageHeight =
                 canvas.height * imageWidth / canvas.width;
 
-            if (imageHeight > printableHeight) {
+            /* FIT A5 PAGE */
+            if (imageHeight > availableHeight) {
 
-                imageHeight = printableHeight;
+                imageHeight = availableHeight;
 
                 imageWidth =
                     canvas.width * imageHeight / canvas.height;
             }
 
-            const x =
-                margin + (printableWidth - imageWidth) / 2;
+            const x = (pageWidth - imageWidth) / 2;
 
             if (pageIndex > 0) {
-                pdf.addPage();
+                pdf.addPage("a5", "portrait");
             }
 
             pdf.addImage(
@@ -927,7 +998,7 @@ async function generatePDF() {
             );
         }
 
-        /* PDF FILE NAME */
+        /* FILE NAME */
         const shopName =
             document.getElementById("shopName").value.trim();
 
@@ -944,10 +1015,7 @@ async function generatePDF() {
 
         console.error(error);
 
-        alert(
-            "PDF ထုတ်ရာတွင် Error ဖြစ်နေပါသည်။\n\n" +
-            error.message
-        );
+        alert("PDF ထုတ်ရာတွင် Error ဖြစ်နေပါသည်။\n" + error.message);
 
     } finally {
 
@@ -960,18 +1028,14 @@ async function generatePDF() {
     }
 }
 
-/* ENTER KEY TO ADD ITEM */
+/* ENTER KEY */
 document.addEventListener("keydown", function(event) {
 
-    const itemFields = [
-        "itemName",
-        "itemQty",
-        "itemPrice"
-    ];
+    const fields = ["itemName", "itemQty", "itemPrice"];
 
     if (
         event.key === "Enter" &&
-        itemFields.includes(document.activeElement.id)
+        fields.includes(document.activeElement.id)
     ) {
         event.preventDefault();
         addItem();
